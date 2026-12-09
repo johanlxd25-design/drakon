@@ -77,6 +77,23 @@
         "US 41",
         "US 42"
       ]
+    },
+    {
+      "id": "6",
+      "nombre": "zapato",
+      "marca": "nike",
+      "precio": "500",
+      "categoria": "Deportivo",
+      "icono": "👟",
+      "tag": "nuevo",
+      "tallas": [
+        "US 38",
+        "US 39",
+        "US 40",
+        "US 41",
+        "US 42"
+      ],
+      "imagen": "img\/p6.jpg"
     }
   ],
   "whatsapp": "559294388955"
