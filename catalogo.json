@@ -77,23 +77,6 @@
         "US 41",
         "US 42"
       ]
-    },
-    {
-      "id": "6",
-      "nombre": "pipe max",
-      "marca": "pollo",
-      "precio": "88",
-      "categoria": "Casual",
-      "icono": "👟",
-      "tag": null,
-      "tallas": [
-        "US 37",
-        "US 38",
-        "US 39",
-        "US 40",
-        "US 41",
-        "US 42"
-      ]
     }
   ],
   "whatsapp": "559294388955"
