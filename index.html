@@ -340,6 +340,13 @@
             filter: drop-shadow(0 8px 12px rgba(0,0,0,0.5));
         }
 
+        .foto-producto {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            display: block;
+        }
+
         .info-zapato {
             padding: 0.9rem;
             display: flex;
@@ -612,12 +619,9 @@
         </div>
     </header>
 
-    <nav class="categorias-nav">
+    <nav class="categorias-nav" id="nav-categorias">
         <div class="cat-item activo" onclick="filtrarCategoria('todos', this)">Todos</div>
         <div class="cat-item" onclick="filtrarCategoria('favoritos', this)">❤️ Favoritos</div>
-        <div class="cat-item" onclick="filtrarCategoria('Deportivo', this)">Deportivos</div>
-        <div class="cat-item" onclick="filtrarCategoria('Casual', this)">Casual</div>
-        <div class="cat-item" onclick="filtrarCategoria('Botas', this)">Botas & Outdoor</div>
     </nav>
 
     <!-- HERO BANNER -->
@@ -702,9 +706,27 @@
                     if (enlaceWs) enlaceWs.href = 'https://wa.me/' + NUMERO_TELEFONO;
                 }
             } catch (e) { /* sin conexión: se queda el respaldo */ }
+            construirCategorias();
             renderizarProductos(productosData);
             actualizarContadorFav();
         });
+
+        function construirCategorias() {
+            const nav = document.getElementById('nav-categorias');
+            nav.querySelectorAll('.cat-item[data-dinamica="1"]').forEach(b => b.remove());
+            const vistas = [];
+            productosData.forEach(p => {
+                if (p.categoria && !vistas.includes(p.categoria)) vistas.push(p.categoria);
+            });
+            vistas.forEach(cat => {
+                const div = document.createElement('div');
+                div.className = 'cat-item';
+                div.setAttribute('data-dinamica', '1');
+                div.textContent = cat;
+                div.onclick = () => filtrarCategoria(cat, div);
+                nav.appendChild(div);
+            });
+        }
 
         function renderizarProductos(productos) {
             const contenedor = document.getElementById('lista-productos');
@@ -735,12 +757,15 @@
                 const esFav = favoritos.includes(prod.id);
                 const tagHTML = prod.tag ? `<span class="tag-badge">${prod.tag}</span>` : '';
                 const opcionesTallas = prod.tallas.map(t => `<option value="${t}">${t}</option>`).join('');
+                const imagenHTML = prod.imagen
+                    ? `<img class="foto-producto" src="${prod.imagen}" alt="${(prod.nombre || '').replace(/"/g, '')}">`
+                    : `<span class="zapato-silueta">${prod.icono}</span>`;
 
                 const cardHTML = `
                     <article class="tarjeta-zapato" data-id="${prod.id}" data-categoria="${prod.categoria}">
                         ${tagHTML}
                         <button class="btn-favorito" onclick="toggleFavorito(this, '${prod.id}')">${esFav ? '❤️' : '🤍'}</button>
-                        <div class="imagen-contenedor"><span class="zapato-silueta">${prod.icono}</span></div>
+                        <div class="imagen-contenedor">${imagenHTML}</div>
                         <div class="info-zapato">
                             <span class="productor">${prod.marca}</span>
                             <h3 class="nombre">${prod.nombre}</h3>
